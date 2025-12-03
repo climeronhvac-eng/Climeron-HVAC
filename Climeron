@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Climeron HVAC — Your Comfort. Our Priority.</title>
+
+  <style>
+    :root{
+      --blue:#0369a1;
+      --green:#0f9d58;
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --accent:#f1f5f9;
+      --red:#dc2626;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#0f172a;background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 1rem}
+    .emergency{background:var(--red);color:#fff;text-align:center;padding:.5rem 1rem;font-weight:700;font-size:.95rem}
+    header{background:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid #e6eef6}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .brand img{height:56px;width:56px;object-fit:contain;border-radius:8px}
+    .brand h1{font-size:1.05rem;margin:0}
+    nav{display:flex;align-items:center;gap:1rem}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem .9rem;border-radius:.6rem;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-outline{background:#fff;border:1px solid var(--blue);color:var(--blue)}
+    .hero{background:linear-gradient(90deg,#eff6ff 0%, #ecfdf5 100%);padding:3.25rem 0}
+    .hero-inner{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+    .hero-left{flex:1;min-width:300px}
+    .hero-right{flex:1;min-width:300px}
+    h2{font-size:2.25rem;margin:0 0 .6rem}
+    p.lead{color:var(--muted);font-size:1.05rem;margin:0 0 1rem}
+    .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap}
+    .small-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1rem}
+    .card{background:var(--card);padding:.8rem;border-radius:.75rem;box-shadow:0 6px 18px rgba(2,6,23,0.04);display:flex;gap:.7rem;align-items:center}
+    .services{padding:2.5rem 0;background:var(--card)}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    .service{background:var(--accent);border-radius:.75rem;overflow:hidden;box-shadow:0 6px 18px rgba(2,6,23,0.03)}
+    .service img{width:100%;height:150px;object-fit:cover;display:block}
+    .service-body{padding:1rem}
+    .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;background:transparent;padding:2rem 0}
+    .why .box{background:var(--card);padding:1rem;border-radius:.75rem;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+    .areas{padding:2rem 0}
+    .area-chip{display:inline-block;background:#e6f2ff;color:var(--blue);padding:.4rem .7rem;border-radius:999px;margin:.25rem;font-weight:700}
+    .testimonials{padding:2rem;background:#eef8ff}
+    .testimonial-card{background:var(--card);padding:1rem;border-radius:.75rem;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+    .financing{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;background:var(--card);border-radius:.75rem}
+    form.card-form{background:var(--card);padding:1.2rem;border-radius:.75rem;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+    label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:.35rem}
+    input[type="text"],input[type="email"],select,textarea,input[type="datetime-local"]{width:100%;padding:.6rem .7rem;border-radius:.5rem;border:1px solid #dbe7f2;background:#fff;font-size:1rem}
+    textarea{min-height:100px;resize:vertical}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem}
+    .faq{padding:2rem 0}
+    details{background:var(--card);padding:1rem;border-radius:.6rem;margin-bottom:.6rem}
+    footer{padding:1.5rem 0;background:#0b1220;color:#fff;margin-top:1.5rem}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .mobile-call{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--blue);color:#fff;padding:.9rem 1.1rem;border-radius:999px;box-shadow:0 10px 30px rgba(2,6,23,0.2);z-index:60;display:none}
+    /* responsive */
+    @media (max-width:900px){
+      .header-inner{padding:.6rem 0}
+      nav{display:none}
+      .mobile-call{display:flex;align-items:center;gap:.6rem}
+      .grid-2{grid-template-columns:1fr}
+      .hero{padding:2rem 0}
+    }
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center;z-index:80;padding:1rem}
+    .modal{background:#fff;border-radius:.75rem;padding:1rem;max-width:720px;width:100%;box-shadow:0 20px 50px rgba(2,6,23,0.4)}
+    .modal.small{max-width:420px}
+    .close-btn{background:transparent;border:0;font-size:1.1rem;cursor:pointer}
+    .muted{color:var(--muted)}
+    .pill{background:#eef2ff;color:var(--blue);padding:.35rem .6rem;border-radius:999px;font-weight:700}
+    .error{color:#b91c1c;font-size:.9rem;margin-top:.35rem}
+    .hidden{display:none}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+
+  <!-- Emergency banner -->
+  <div class="emergency">EMERGENCY HVAC • 24/7 Rapid Response • Call Now: <a href="tel:4372345561" style="color:#fff;text-decoration:underline;margin-left:.5rem">437-234-5561</a></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- use uploaded logo file (transparent) -->
+        <img src="/mnt/data/climeron hvacrans.png" alt="Climeron logo" />
+        <div>
+          <h1>CLIMERON</h1>
+          <div class="muted" style="font-size:.85rem">Your Comfort. Our Priority.</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#areas">Service Areas</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <button class="btn btn-outline" id="bookTopBtn">Book Appointment ▸</button>
+        <a href="tel:4372345561" class="pill">📞 437-234-5561</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <h2>Your Comfort. Our Priority.</h2>
+        <p class="lead">Ontario’s trusted HVAC experts for heating, cooling, hot water, ductwork, and full HVAC installs. Fast responses, transparent pricing, and certified technicians.</p>
+
+        <div class="hero-cta">
+          <a href="#estimate" class="btn btn-primary">Get Free Estimate ▸</a>
+          <button class="btn btn-outline" id="bookHeroBtn">Book Appointment</button>
+          <button class="btn" id="chatOpenBtn">💬 Live Chat</button>
+        </div>
+
+        <div class="small-cards" aria-hidden="true">
+          <div class="card"><strong style="color:var(--green)">Priority Response</strong><div class="muted" style="font-size:.9rem">Same-day or next-day service</div></div>
+          <div class="card"><strong style="color:var(--blue)">Licensed Techs</strong><div class="muted" style="font-size:.9rem">Certified & insured technicians</div></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="https://images.unsplash.com/photo-1581578017420-9d1b6e0d09d9?w=1200&h=800&fit=crop" alt="HVAC services" style="width:100%;height:340px;object-fit:cover;border-radius:12px;box-shadow:0 12px 30px rgba(2,6,23,0.08)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services container">
+    <h3 style="margin:0 0 1rem">🔧 What We Do</h3>
+    <div class="services-grid">
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1588682458707-2a9a3d61b46f?w=800&h=400&fit=crop" alt="Furnace">
+        <div class="service-body">
+          <strong>Furnace Installation & Replacement</strong>
+          <p class="muted">High-efficiency furnace installs, sizing, and replacements.</p>
+        </div>
+      </div>
+
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1552831372-5a5f6b9f1f9b?w=800&h=400&fit=crop" alt="AC">
+        <div class="service-body">
+          <strong>Air Conditioning Installation</strong>
+          <p class="muted">Central and ductless cooling systems for every home.</p>
+        </div>
+      </div>
+
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1581091870622-3b9c12a5d5b0?w=800&h=400&fit=crop" alt="Water heater">
+        <div class="service-body">
+          <strong>Hot Water Systems</strong>
+          <p class="muted">Tank and tankless water heater installs and repairs.</p>
+        </div>
+      </div>
+
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=400&fit=crop" alt="Ductwork">
+        <div class="service-body">
+          <strong>Ductwork Design & Installation</strong>
+          <p class="muted">Custom ductwork to improve comfort and airflow.</p>
+        </div>
+      </div>
+
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1518186233392-c4a5b5e3f0c9?w=800&h=400&fit=crop" alt="HVAC system">
+        <div class="service-body">
+          <strong>Full HVAC System Upgrades</strong>
+          <p class="muted">Whole-home system upgrades for efficiency and comfort.</p>
+        </div>
+      </div>
+
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1545235617-9465f5a3e5f4?w=800&h=400&fit=crop" alt="Maintenance">
+        <div class="service-body">
+          <strong>Maintenance & Troubleshooting</strong>
+          <p class="muted">Planned maintenance and fast troubleshooting service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="container why">
+    <div class="box">
+      <strong>Certified Technicians</strong>
+      <p class="muted">All techs are licensed, background-checked, and trained on the latest HVAC equipment.</p>
+    </div>
+    <div class="box">
+      <strong>Financing Available</strong>
+      <p class="muted">Flexible monthly plans and low-interest financing for larger installs.</p>
+    </div>
+    <div class="box">
+      <strong>Satisfaction Guarantee</strong>
+      <p class="muted">We back our work with a workmanship guarantee for peace of mind.</p>
+    </div>
+  </section>
+
+  <!-- Areas -->
+  <section id="areas" class="container areas">
+    <h3>📍 Service Areas Across Ontario</h3>
+    <p class="muted">Proudly serving:</p>
+    <div style="margin-top:.6rem">
+      <span class="area-chip">Durham</span>
+      <span class="area-chip">Markham</span>
+      <span class="area-chip">Kitchener</span>
+      <span class="area-chip">Waterloo</span>
+      <span class="area-chip">London</span>
+      <span class="area-chip">Hamilton</span>
+      <span class="area-chip">Barrie</span>
+      <span class="area-chip">Windsor</span>
+      <span class="area-chip">Richmond Hill</span>
+      <span class="area-chip">Milton</span>
+      <span class="area-chip">Oakville</span>
+      <span class="area-chip">Burlington</span>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials container">
+    <h3>⭐⭐⭐⭐⭐ What Customers Say</h3>
+    <div style="margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+      <div id="testimonialCard" class="testimonial-card" style="flex:1;min-width:260px">
+        <strong id="tName">Sarah T., Markham</strong>
+        <p id="tText" class="muted" style="margin-top:.5rem">Fast, tidy and extremely professional. Our new furnace runs quieter and has already saved on energy bills.</p>
+      </div>
+
+      <div style="display:flex;gap:.5rem">
+        <button id="prevTest" class="btn">Prev</button>
+        <button id="nextTest" class="btn btn-primary">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Financing -->
+  <section class="container" style="margin-top:1rem">
+    <div class="financing">
+      <div>
+        <h4 style="margin:0">Flexible Financing & Special Offers</h4>
+        <p class="muted" style="margin:.4rem 0 0">Low-interest financing and seasonal rebates available. Ask about energy-efficiency credits.</p>
+      </div>
+      <div>
+        <button class="btn btn-primary" id="checkFin">Check Financing Options</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estimate Form -->
+  <section id="estimate" class="container" style="margin-top:1.2rem">
+    <div class="card-form">
+      <h3 style="margin:0 0 .4rem">📝 Fast & Easy Free Estimate</h3>
+      <p class="muted" style="margin:0 0 1rem">Fill out our quick form and we’ll respond with a personalized estimate.</p>
+
+      <form id="estimateForm" novalidate>
+        <div class="grid-2">
+          <div>
+            <label for="name">First & Last Name *</label>
+            <input id="name" name="name" type="text" />
+            <div id="err-name" class="error hidden"></div>
+          </div>
+
+          <div>
+            <label for="province">Province *</label>
+            <select id="province" name="province">
+              <option>Ontario</option>
+              <option>Alberta</option>
+              <option>British Columbia</option>
+              <option>Quebec</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:.75rem">
+          <label for="address">Address *</label>
+          <input id="address" name="address" type="text" />
+          <div id="err-address" class="error hidden"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:.75rem">
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" />
+            <div id="err-email" class="error hidden"></div>
+          </div>
+          <div>
+            <label for="postal">Postal Code *</label>
+            <input id="postal" name="postalCode" type="text" />
+            <div id="err-postal" class="error hidden"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:.75rem">
+          <label for="message">Message / Preferences</label>
+          <textarea id="message" name="message" placeholder="Preferred appointment times, system details, or questions..."></textarea>
+        </div>
+
+        <div style="margin-top:1rem">
+          <button type="submit" class="btn btn-primary" style="width:100%">Submit My Free Estimate Request</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq container">
+    <h3>❓ Frequently Asked Questions</h3>
+    <details open>
+      <summary>Do you offer emergency service?</summary>
+      <p class="muted" style="margin-top:.5rem">Yes — we offer 24/7 emergency HVAC services across our Ontario service area.</p>
+    </details>
+    <details>
+      <summary>Do you provide financing?</summary>
+      <p class="muted" style="margin-top:.5rem">Yes — we offer flexible financing plans for major installations. Ask our team for options.</p>
+    </details>
+    <details>
+      <summary>Are your technicians licensed?</summary>
+      <p class="muted" style="margin-top:.5rem">All technicians are fully licensed, insured and background-checked.</p>
+    </details>
+  </section>
+
+  <!-- Contact / About -->
+  <section class="container" style="margin-top:1.2rem;background:#0f172a;color:#fff;padding:1.5rem;border-radius:.75rem">
+    <div style="display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h3 style="margin-top:0;color:#fff">📞 Contact Us</h3>
+        <p style="margin:.4rem 0">Have questions or need urgent help? Call us any time.</p>
+        <div style="margin:.25rem 0"><strong>Phone:</strong> <a href="tel:4372345561" style="color:#fff;text-decoration:underline">437-234-5561</a></div>
+        <div style="margin:.25rem 0"><strong>Email:</strong> <a href="mailto:info@climeron.com" style="color:#fff;text-decoration:underline">info@climeron.com</a></div>
+        <div style="margin-top:.8rem">
+          <button class="btn btn-primary" id="bookContactBtn">Book Appointment</button>
+          <button class="btn" id="openChatContact">Live Chat</button>
+        </div>
+      </div>
+
+      <div style="flex:1;min-width:260px">
+        <h3 style="margin-top:0;color:#fff">👷 About Us</h3>
+        <p class="muted" style="color:#cbd5e1">We’re an Ontario-based HVAC company dedicated to high-quality heating, cooling and hot water solutions. Our mission is simple: keep your home comfortable year-round with reliable, efficient systems you can trust.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <img src="/mnt/data/climeron hvacrans.png" alt="Climeron" style="height:48px;width:48px;border-radius:8px;object-fit:contain" />
+        <div>
+          <div style="font-weight:700">CLIMERON</div>
+          <div style="font-size:.85rem;color:#9aa7b9">Your Comfort. Our Priority.</div>
+        </div>
+      </div>
+      <div style="text-align:right;color:#9aa7b9;font-size:.95rem">© <span id="yr"></span> Climeron HVAC — Serving Ontario since 2010</div>
+    </div>
+  </footer>
+
+  <!-- Mobile call CTA -->
+  <a class="mobile-call" href="tel:4372345561">📞 Call 437-234-5561</a>
+
+  <!-- Modals (hidden by default) -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal small" id="modalContent" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+        <strong id="modalTitle">Modal</strong>
+        <button class="close-btn" id="modalCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody">...</div>
+    </div>
+  </div>
+
+  <!-- Live Chat Modal (separate smaller) -->
+  <div id="chatBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal small" style="max-width:480px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+        <strong>Live Chat</strong>
+        <button class="close-btn" id="chatCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div style="border:1px solid #eef2ff;border-radius:.5rem;padding:8px;height:200px;overflow:auto;color:var(--muted);background:#fbfdff" id="chatArea">
+        Welcome! Send a message and we'll reply as soon as possible. For emergencies call 437-234-5561.
+      </div>
+      <form id="chatForm" style="display:flex;gap:.5rem;margin-top:.6rem">
+        <input id="chatInput" placeholder="Type your message..." style="flex:1;padding:.6rem;border:1px solid #dbe7f2;border-radius:.5rem" />
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Thank you modal -->
+  <div id="thanksBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal small" role="document">
+      <div style="text-align:center">
+        <div style="font-size:2.2rem;color:var(--green)">✔</div>
+        <h3 style="margin:.6rem 0 0">Thank you! 🎉</h3>
+        <p class="muted" style="margin-top:.4rem">We received your request and will contact you shortly with your personalized estimate.</p>
+        <div style="margin-top:1rem"><button class="btn btn-primary" id="thanksClose">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // basic utils
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    // year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // testimonials
+    const testimonials = [
+      { name: 'Sarah T., Markham', text: 'Fast, tidy and extremely professional. Our new furnace runs quieter and has already saved on energy bills.' },
+      { name: 'Liam R., Kitchener', text: 'They installed our ductwork and AC in under 2 days. Transparent pricing and great communication.' },
+      { name: 'Priya S., Oakville', text: 'Emergency call out at midnight—arrived within an hour and fixed our hot water issue. Highly recommend.' }
+    ];
+    let tIndex = 0;
+    const tName = $('#tName'), tText = $('#tText');
+    function showTest(idx){
+      tIndex = (idx + testimonials.length) % testimonials.length;
+      tName.textContent = testimonials[tIndex].name;
+      tText.textContent = testimonials[tIndex].text;
+    }
+    $('#nextTest').addEventListener('click', () => showTest(tIndex+1));
+    $('#prevTest').addEventListener('click', () => showTest(tIndex-1));
+    setInterval(()=> showTest(tIndex+1), 5000);
+    showTest(0);
+
+    // modals
+    const modalBackdrop = $('#modalBackdrop');
+    const modalTitle = $('#modalTitle');
+    const modalBody = $('#modalBody');
+    const modalCloseBtn = $('#modalCloseBtn');
+
+    function openModal(title, innerHTML){
+      modalTitle.textContent = title;
+      modalBody.innerHTML = innerHTML;
+      modalBackdrop.style.display = 'flex';
+      modalBackdrop.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      modalBackdrop.style.display = 'none';
+      modalBackdrop.setAttribute('aria-hidden','true');
+    }
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => { if(e.target === modalBackdrop) closeModal(); });
+
+    // Book appointment (uses the general modal)
+    const bookBtns = [$('#bookTopBtn'), $('#bookHeroBtn'), $('#bookContactBtn')].filter(Boolean);
+    bookBtns.forEach(b => b && b.addEventListener('click', (e)=> {
+      openModal('Book Appointment', `
+        <form id="bookForm" style="display:grid;gap:.6rem">
+          <input name="name" placeholder="Full name" required />
+          <input name="phone" placeholder="Phone" required />
+          <input name="email" placeholder="Email (optional)" />
+          <label style="font-size:.85rem;color:var(--muted)">Choose a preferred date & time</label>
+          <input type="datetime-local" name="when" />
+          <div style="display:flex;gap:.5rem;justify-content:flex-end">
+            <button type="button" id="bookCancel" style="padding:.5rem .8rem;border-radius:.5rem">Cancel</button>
+            <button type="submit" class="btn btn-primary">Confirm</button>
+          </div>
+        </form>
+      `);
+      // attach handlers after modal open
+      setTimeout(()=> {
+        const bookForm = $('#bookForm');
+        $('#bookCancel').addEventListener('click', closeModal);
+        bookForm.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          closeModal();
+          showThanks();
+        });
+      }, 30);
+    }));
+
+    // Financing button — shows info modal
+    $('#checkFin').addEventListener('click', ()=> openModal('Financing Options', '<p class="muted">We offer flexible financing & monthly plans for qualifying installs. Call 437-234-5561 or book an appointment to discuss terms and rates.</p><div style="margin-top:.6rem"><button id="finClose" class="btn btn-primary">Close</button></div>'));
+    // close financing
+    document.addEventListener('click', (e)=> {
+      if(e.target && e.target.id === 'finClose') closeModal();
+    });
+
+    // Chat modal
+    const chatBackdrop = $('#chatBackdrop');
+    const chatOpenBtn = $('#chatOpenBtn');
+    const chatCloseBtn = $('#chatCloseBtn');
+    const chatForm = $('#chatForm');
+    chatOpenBtn && chatOpenBtn.addEventListener('click', ()=> {
+      chatBackdrop.style.display = 'flex';
+      chatBackdrop.setAttribute('aria-hidden','false');
+      $('#chatInput').focus();
+    });
+    $('#openChatContact') && $('#openChatContact').addEventListener('click', ()=> {
+      chatBackdrop.style.display = 'flex';
+      chatBackdrop.setAttribute('aria-hidden','false');
+      $('#chatInput').focus();
+    });
+    chatCloseBtn && chatCloseBtn.addEventListener('click', ()=> {
+      chatBackdrop.style.display = 'none';
+      chatBackdrop.setAttribute('aria-hidden','true');
+    });
+    chatBackdrop.addEventListener('click', (e) => { if(e.target === chatBackdrop){ chatBackdrop.style.display='none'; chatBackdrop.setAttribute('aria-hidden','true'); }});
+    chatForm.addEventListener('submit', (e)=> {
+      e.preventDefault();
+      const v = $('#chatInput').value.trim();
+      if(!v) return;
+      const area = $('#chatArea');
+      const el = document.createElement('div');
+      el.style.marginTop = '.5rem';
+      el.style.padding = '.45rem';
+      el.style.background = '#fff';
+      el.style.borderRadius = '6px';
+      el.style.fontSize = '.95rem';
+      el.textContent = 'You: ' + v;
+      area.appendChild(el);
+      $('#chatInput').value = '';
+      setTimeout(()=> {
+        const r = document.createElement('div');
+        r.style.marginTop = '.4rem';
+        r.style.padding = '.45rem';
+        r.style.background = '#eef6ff';
+        r.style.borderRadius = '6px';
+        r.style.fontSize = '.95rem';
+        r.textContent = 'Climeron: Thanks — we received your message and will reply soon. For emergencies call 437-234-5561.';
+        area.appendChild(r);
+        area.scrollTop = area.scrollHeight;
+      }, 800);
+    });
+
+    // Estimate form validation & submit
+    const form = $('#estimateForm');
+    function setError(id,msg){ const el = $('#err-'+id); if(msg){ el.textContent = msg; el.classList.remove('hidden'); } else { el.textContent=''; el.classList.add('hidden'); } }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      const name = $('#name').value.trim();
+      const address = $('#address').value.trim();
+      const email = $('#email').value.trim();
+      const postal = $('#postal').value.trim();
+
+      if(!name){ setError('name','Please enter your full name.'); valid=false; } else setError('name','');
+      if(!address){ setError('address','Please enter your address.'); valid=false; } else setError('address','');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setError('email','Please enter a valid email.'); valid=false; } else setError('email','');
+      if(!postal){ setError('postal','Please enter your postal code.'); valid=false; } else setError('postal','');
+
+      if(!valid) return;
+      // simulate submission
+      form.reset();
+      showThanks();
+    });
+
+    // Thank you modal
+    const thanksBackdrop = $('#thanksBackdrop');
+    const thanksClose = $('#thanksClose');
+    function showThanks(){ thanksBackdrop.style.display='flex'; thanksBackdrop.setAttribute('aria-hidden','false'); setTimeout(()=>{ thanksClose && thanksClose.focus(); },60); }
+    thanksClose && thanksClose.addEventListener('click', ()=> { thanksBackdrop.style.display='none'; thanksBackdrop.setAttribute('aria-hidden','true'); });
+
+    // close general modal on Esc
+    document.addEventListener('keydown', (e)=> {
+      if(e.key === 'Escape'){
+        closeModal();
+        chatBackdrop.style.display='none';
+        modalBackdrop.style.display='none';
+        thanksBackdrop.style.display='none';
+      }
+    });
+
+    // small UX: clicking outside thank you closes it
+    thanksBackdrop.addEventListener('click', (e)=> { if(e.target === thanksBackdrop){ thanksBackdrop.style.display='none'; thanksBackdrop.setAttribute('aria-hidden','true'); }});
+
+    // mobile menu toggle: show nav on small screens (simple)
+    const header = document.querySelector('header .header-inner');
+    const burger = document.createElement('button');
+    burger.className='btn';
+    burger.style.display='none';
+    burger.textContent='Menu';
+    header.insertBefore(burger, header.children[0]);
+    function updateBurger(){
+      if(window.innerWidth <= 900){ burger.style.display='inline-flex'; burger.addEventListener('click', ()=> { const nav = document.querySelector('nav'); nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex'; }); } else { burger.style.display='none'; document.querySelector('nav').style.display='flex'; }
+    }
+    updateBurger();
+    window.addEventListener('resize', updateBurger);
+
+  </script>
+</body>
+</html>
